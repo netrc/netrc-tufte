@@ -1,0 +1,11 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+<section>
+  {{ with .Content }}{{ . }}{{ end }}
+  <ul>
+    {{ range .Pages.ByWeight }}
+    <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a> ({{ len .Pages }})</li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}

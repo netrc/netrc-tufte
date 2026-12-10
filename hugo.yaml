@@ -3,6 +3,34 @@ locale: en-us
 title: netrc
 theme: tufte
 
+taxonomies:
+  category: categories
+  tag: tags
+
+menus:
+  categories:
+    - name: Trips
+      pageRef: /categories/trips
+      weight: 10
+    - name: Arts
+      pageRef: /categories/arts
+      weight: 20
+    - name: Tech
+      pageRef: /categories/tech
+      weight: 30
+    - name: Home
+      pageRef: /categories/home
+      weight: 40
+    - name: NYC
+      pageRef: /categories/nyc
+      weight: 50
+    - name: History
+      pageRef: /categories/history
+      weight: 60
+    - name: NJ
+      pageRef: /categories/nj
+      weight: 70
+
 pagination:
   pagerSize: 20
 

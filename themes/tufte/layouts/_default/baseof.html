@@ -4,13 +4,20 @@
   {{ partial "head.html" . }}
 </head>
 <body>
-  <article>
-    {{ if not .IsHome }}
-    <header>
-      <p class="subtitle"><a href="{{ "/" | relURL }}">{{ site.Title }}</a></p>
-    </header>
-    {{ end }}
-    {{ block "main" . }}{{ end }}
-  </article>
+  <div class="site-layout">
+    {{ partial "nav.html" . }}
+    <main>
+      <article>
+        {{ if .IsHome }}
+        <h1>{{ site.Title }}</h1>
+        {{ else }}
+        <header class="site-header">
+          <p class="subtitle"><a href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a></p>
+        </header>
+        {{ end }}
+        {{ block "main" . }}{{ end }}
+      </article>
+    </main>
+  </div>
 </body>
 </html>

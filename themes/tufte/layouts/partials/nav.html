@@ -1,0 +1,20 @@
+{{ with site.Menus.categories }}
+<aside class="site-sidebar">
+  <nav class="site-nav" aria-labelledby="categories-nav-heading">
+    <p id="categories-nav-heading" class="site-nav-heading">
+      {{- with site.GetPage "/categories" }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ else }}Categories{{ end -}}
+    </p>
+    <ul>
+      {{- range . }}
+      {{- $isCurrent := $.IsMenuCurrent "categories" . }}
+      {{- $count := 0 }}
+      {{- with .Page }}{{ $count = len .Pages }}{{ end }}
+      <li>
+        <a href="{{ .URL }}"{{ if $isCurrent }} aria-current="page"{{ end }}>{{ .Name }}</a>
+        <span class="category-count">({{ $count }})</span>
+      </li>
+      {{- end }}
+    </ul>
+  </nav>
+</aside>
+{{ end }}

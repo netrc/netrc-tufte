@@ -1,14 +1,17 @@
 {{ define "main" }}
+{{- $posts := where site.RegularPages "Section" "posts" }}
+{{- with index $posts 0 }}
+<h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+<p class="subtitle">
+  <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+  {{- with .GetTerms "categories" }} · {{ range $i, $t := . }}{{ if $i }}, {{ end }}<a href="{{ $t.RelPermalink }}">{{ $t.LinkTitle }}</a>{{ end }}{{ end }}
+</p>
 <section>
-  {{ with .Content }}{{ . }}{{ end }}
-  <ul>
-    {{ range where site.RegularPages "Section" "posts" }}
-    <li>
-      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
-      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-      {{- with .GetTerms "categories" }} <span class="post-categories">({{ range $i, $t := . }}{{ if $i }}, {{ end }}<a href="{{ $t.RelPermalink }}">{{ $t.LinkTitle }}</a>{{ end }})</span>{{ end }}
-    </li>
-    {{ end }}
-  </ul>
+  {{ .Content }}
 </section>
+{{- else }}
+<section>
+  <p>No posts yet.</p>
+</section>
+{{- end }}
 {{ end }}

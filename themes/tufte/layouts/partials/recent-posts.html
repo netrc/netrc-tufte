@@ -1,0 +1,15 @@
+{{- $recent := first 10 (where site.RegularPages "Section" "posts") }}
+{{- with $recent }}
+<nav class="site-sidebar site-sidebar-posts site-nav" aria-labelledby="recent-posts-nav-heading">
+  <p id="recent-posts-nav-heading" class="site-nav-heading">
+    {{- with site.GetPage "/posts" }}<a href="{{ .RelPermalink }}">Recent Posts</a>{{ else }}Recent Posts{{ end -}}
+  </p>
+  <ul>
+    {{- range . }}
+    <li>
+      <a href="{{ .RelPermalink }}"{{ if eq $ . }} aria-current="page"{{ end }}>{{ .Title }}</a>
+    </li>
+    {{- end }}
+  </ul>
+</nav>
+{{- end }}

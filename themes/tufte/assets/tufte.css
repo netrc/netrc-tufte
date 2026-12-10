@@ -459,7 +459,7 @@ label.margin-toggle:not(.sidenote-number) {
     }
 }
 
-/* Left-hand categories sidebar & page layout */
+/* Left-hand categories & recent posts sidebar + page layout */
 body {
     width: auto;
     max-inline-size: 1400px;
@@ -469,21 +469,34 @@ body {
 
 .site-layout {
     display: grid;
-    grid-template-columns: 10.5rem minmax(0, 1fr);
-    grid-template-areas: "sidebar main";
+    grid-template-columns: 13rem minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+        "categories main"
+        "recent     main";
     column-gap: 2.5rem;
     align-items: start;
 }
 
 .site-sidebar {
-    grid-area: sidebar;
-    position: sticky;
-    inset-block-start: 2rem;
-    margin-block-start: 4rem;
-    padding-block: 0.25rem;
     padding-inline-end: 1.5rem;
     border-inline-end: 1px solid #ccc;
     border-inline-end: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.site-sidebar-categories {
+    grid-area: categories;
+    margin-block-start: 4rem;
+    padding-block: 0.25rem 1.25rem;
+    border-block-end: 1px solid #ccc;
+    border-block-end: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.site-sidebar-posts {
+    grid-area: recent;
+    position: sticky;
+    inset-block-start: 2rem;
+    padding-block: 1.25rem 0.25rem;
     max-block-size: calc(100dvh - 4rem);
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -522,6 +535,12 @@ body {
     line-height: 1.5;
 }
 
+.site-sidebar-posts ul {
+    gap: 0.5rem;
+    font-size: 1.05rem;
+    line-height: 1.35;
+}
+
 .site-nav li {
     margin-block-start: 0;
 }
@@ -558,19 +577,28 @@ body {
 
     .site-layout {
         grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto;
         grid-template-areas:
-            "sidebar"
-            "main";
+            "categories"
+            "main"
+            "recent";
     }
 
     .site-sidebar {
-        position: static;
-        margin-block-start: 0;
-        padding-block: 1.5rem 0.85rem;
         padding-inline-end: 0;
         border-inline-end: none;
-        border-block-end: 1px solid #ccc;
-        border-block-end: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+    }
+
+    .site-sidebar-categories {
+        margin-block-start: 0;
+        padding-block: 1.5rem 0.85rem;
+    }
+
+    .site-sidebar-posts {
+        position: static;
+        padding-block: 1.5rem 2.5rem;
+        border-block-start: 1px solid #ccc;
+        border-block-start: 1px solid color-mix(in srgb, currentColor 18%, transparent);
         max-block-size: none;
         overflow: visible;
     }
@@ -579,7 +607,7 @@ body {
         margin-block-end: 0.4rem;
     }
 
-    .site-nav ul {
+    .site-sidebar-categories ul {
         flex-direction: row;
         flex-wrap: wrap;
         flex-wrap: balance;
@@ -587,6 +615,6 @@ body {
     }
 
     .site-layout > main > article {
-        padding-block-start: 1.5rem;
+        padding-block: 1.5rem 2rem;
     }
 }

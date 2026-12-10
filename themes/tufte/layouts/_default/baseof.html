@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Lang }}">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body>
+  <article>
+    {{ if not .IsHome }}
+    <header>
+      <p class="subtitle"><a href="{{ "/" | relURL }}">{{ site.Title }}</a></p>
+    </header>
+    {{ end }}
+    {{ block "main" . }}{{ end }}
+  </article>
+</body>
+</html>

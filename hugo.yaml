@@ -1,0 +1,19 @@
+baseURL: http://localhost:1313/
+locale: en-us
+title: netrc
+theme: tufte
+
+pagination:
+  pagerSize: 20
+
+outputs:
+  home: [HTML, RSS]
+
+caches:
+  images:
+    dir: :cacheDir/images
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true

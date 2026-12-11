@@ -6,6 +6,14 @@
 <link rel="icon" type="image/png" sizes="16x16" href="{{ "favicon-16x16.png" | relURL }}">
 <link rel="apple-touch-icon" sizes="180x180" href="{{ "apple-touch-icon.png" | relURL }}">
 <link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
+{{- with site.Home.OutputFormats.Get "rss" }}
+<link rel="{{ .Rel }}" {{ printf "type=%q" .MediaType.Type | safeHTMLAttr }} href="{{ .RelPermalink }}" title="{{ site.Title }}">
+{{- end }}
+{{- if not .IsHome }}
+{{- with .OutputFormats.Get "rss" }}
+<link rel="{{ .Rel }}" {{ printf "type=%q" .MediaType.Type | safeHTMLAttr }} href="{{ .RelPermalink }}" title="{{ $.Title }} · {{ site.Title }}">
+{{- end }}
+{{- end }}
 {{- with resources.Get "tufte.css" }}
 {{- $css := . | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" crossorigin="anonymous">

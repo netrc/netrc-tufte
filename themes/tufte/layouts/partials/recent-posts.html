@@ -1,6 +1,8 @@
 {{- $recent := first 10 (where site.RegularPages "Section" "posts") }}
-{{- with $recent }}
-<nav class="site-sidebar site-sidebar-posts site-nav" aria-labelledby="recent-posts-nav-heading">
+{{- $rss := site.Home.OutputFormats.Get "rss" }}
+{{- if or $recent $rss }}
+<nav class="site-sidebar site-sidebar-posts site-nav" {{ if $recent }}aria-labelledby="recent-posts-nav-heading"{{ else }}aria-label="Site feed"{{ end }}>
+  {{- with $recent }}
   <p id="recent-posts-nav-heading" class="site-nav-heading">
     {{- with site.GetPage "/posts" }}<a href="{{ .RelPermalink }}">Recent Posts</a>{{ else }}Recent Posts{{ end -}}
   </p>
@@ -11,5 +13,18 @@
     </li>
     {{- end }}
   </ul>
+  {{- end }}
+  {{- with $rss }}
+  <div class="site-nav-rss">
+    <a href="{{ .RelPermalink }}" {{ printf "type=%q" .MediaType.Type | safeHTMLAttr }}>
+      <svg class="rss-icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="currentColor">
+        <circle cx="3" cy="13" r="1.6"/>
+        <path d="M2.5 8a5.5 5.5 0 0 1 5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M2.5 3A10.5 10.5 0 0 1 13 13.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span>RSS Feed</span>
+    </a>
+  </div>
+  {{- end }}
 </nav>
 {{- end }}

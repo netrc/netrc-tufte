@@ -560,6 +560,27 @@ body {
     outline-offset: 0.2em;
 }
 
+.site-nav-rss {
+    margin-block-start: 1.25rem;
+    padding-block-start: 1rem;
+    border-block-start: 1px solid #ccc;
+    border-block-start: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+    font-size: 1.05rem;
+    line-height: 1.4;
+}
+
+.site-nav .site-nav-rss a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+}
+
+.site-nav-rss .rss-icon {
+    width: 0.95em;
+    height: 0.95em;
+    flex: none;
+}
+
 .category-count {
     font-size: 0.85em;
     opacity: 0.7;
